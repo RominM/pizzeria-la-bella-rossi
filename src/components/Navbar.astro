@@ -1,0 +1,191 @@
+---
+---
+
+<header class="navbar" id="navbar">
+  <div class="navbar__inner container">
+    <a href="#hero" class="navbar__logo">La Bella Rossi</a>
+
+    <nav class="navbar__nav" aria-label="Navigation principale">
+      <a href="#menu" class="navbar__link">Notre carte</a>
+      <a href="#gallery" class="navbar__link">Galerie</a>
+      <a href="#reservation" class="navbar__link">Réservation</a>
+      <a href="#contact" class="navbar__link">Contact</a>
+    </nav>
+
+    <a href="#reservation" class="btn btn--primary navbar__cta">Réserver</a>
+
+    <button class="navbar__burger" aria-label="Ouvrir le menu" aria-expanded="false" id="burger">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+
+  <nav class="navbar__mobile" id="mobile-nav" aria-hidden="true" aria-label="Menu mobile">
+    <a href="#menu" class="navbar__mobile-link">Notre carte</a>
+    <a href="#gallery" class="navbar__mobile-link">Galerie</a>
+    <a href="#reservation" class="navbar__mobile-link">Réservation</a>
+    <a href="#contact" class="navbar__mobile-link">Contact</a>
+    <a href="#reservation" class="btn btn--primary navbar__mobile-cta">Réserver une table</a>
+  </nav>
+</header>
+
+<script>
+  const navbar = document.getElementById('navbar')!
+  const burger = document.getElementById('burger')!
+  const mobileNav = document.getElementById('mobile-nav')!
+
+  window.addEventListener('scroll', () => {
+    navbar.classList.toggle('navbar--scrolled', window.scrollY > 40)
+  }, { passive: true })
+
+  burger.addEventListener('click', () => {
+    const isOpen = burger.getAttribute('aria-expanded') === 'true'
+    burger.setAttribute('aria-expanded', String(!isOpen))
+    mobileNav.setAttribute('aria-hidden', String(isOpen))
+    navbar.classList.toggle('navbar--open', !isOpen)
+  })
+
+  mobileNav.querySelectorAll('a').forEach(link => {
+    link.addEventListener('click', () => {
+      burger.setAttribute('aria-expanded', 'false')
+      mobileNav.setAttribute('aria-hidden', 'true')
+      navbar.classList.remove('navbar--open')
+    })
+  })
+</script>
+
+<style lang="scss">
+  @use '../styles/foundations' as *;
+
+  .navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 100;
+    transition: background $transition, box-shadow $transition;
+
+    &--scrolled {
+      background: rgba(250, 246, 241, 0.96);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      box-shadow: $shadow-sm;
+    }
+
+    &__inner {
+      @include flex-between;
+      padding-block: 1.25rem;
+    }
+
+    &__logo {
+      font-family: $font-display;
+      font-size: 1.35rem;
+      font-style: italic;
+      color: #fff;
+      text-decoration: none;
+      transition: color $transition;
+      flex-shrink: 0;
+
+      .navbar--scrolled & {
+        color: $color-accent;
+      }
+    }
+
+    &__nav {
+      display: none;
+      gap: 2rem;
+
+      @include respond-to('lg') {
+        display: flex;
+      }
+    }
+
+    &__link {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: rgba(255, 255, 255, 0.9);
+      text-decoration: none;
+      transition: color $transition;
+
+      .navbar--scrolled & {
+        color: $color-text;
+      }
+
+      &:hover {
+        color: $color-accent !important;
+      }
+    }
+
+    &__cta {
+      display: none;
+
+      @include respond-to('lg') {
+        display: inline-flex;
+      }
+    }
+
+    &__burger {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      background: none;
+      border: none;
+      cursor: pointer;
+      padding: 0.25rem;
+
+      @include respond-to('lg') {
+        display: none;
+      }
+
+      span {
+        display: block;
+        width: 24px;
+        height: 2px;
+        background: #fff;
+        border-radius: 2px;
+        transition: background $transition;
+
+        .navbar--scrolled & {
+          background: $color-text;
+        }
+      }
+    }
+
+    &__mobile {
+      overflow: hidden;
+      max-height: 0;
+      background: $color-bg;
+      transition: max-height 300ms ease;
+      border-top: 1px solid transparent;
+
+      .navbar--open & {
+        max-height: 400px;
+        border-top-color: $color-border;
+      }
+
+      @include respond-to('lg') {
+        display: none;
+      }
+    }
+
+    &__mobile-link {
+      display: block;
+      padding: 0.875rem 1.5rem;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: $color-text;
+      text-decoration: none;
+      border-bottom: 1px solid $color-border;
+      transition: color $transition;
+
+      &:hover {
+        color: $color-accent;
+      }
+    }
+
+    &__mobile-cta {
+      margin: 1rem 1.5rem 1.25rem;
+    }
+  }
+</style>

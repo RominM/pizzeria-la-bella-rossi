@@ -1,0 +1,89 @@
+---
+const year = new Date().getFullYear()
+---
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__brand">
+      <span class="footer__logo">La Bella Rossi</span>
+      <p class="footer__tagline">Pizzeria napolitaine artisanale · Béziers</p>
+    </div>
+
+    <nav class="footer__nav" aria-label="Liens de pied de page">
+      <a href="#menu">Carte</a>
+      <a href="#gallery">Galerie</a>
+      <a href="#reservation">Réservation</a>
+      <a href="#contact">Contact</a>
+    </nav>
+
+    <p class="footer__credit">
+      &copy; {year} La Bella Rossi &mdash; Site réalisé par
+      <a href="https://mgl-studio.fr" target="_blank" rel="noopener noreferrer">MGL Studio</a>
+    </p>
+  </div>
+</footer>
+
+<style lang="scss">
+  @use '../styles/foundations' as *;
+
+  .footer {
+    background: $color-text;
+    color: rgba(255, 255, 255, 0.55);
+    padding-block: 2.5rem;
+
+    &__inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+      text-align: center;
+    }
+
+    &__logo {
+      font-family: $font-display;
+      font-size: 1.5rem;
+      font-style: italic;
+      color: rgba(255, 255, 255, 0.88);
+      display: block;
+    }
+
+    &__tagline {
+      font-size: 0.82rem;
+      margin-top: 0.25rem;
+    }
+
+    &__nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 0.4rem 1.5rem;
+
+      a {
+        font-size: 0.875rem;
+        font-weight: 700;
+        color: rgba(255, 255, 255, 0.6);
+        text-decoration: none;
+        transition: color $transition;
+
+        &:hover {
+          color: #fff;
+        }
+      }
+    }
+
+    &__credit {
+      font-size: 0.78rem;
+
+      a {
+        color: rgba(255, 255, 255, 0.6);
+        font-weight: 700;
+        text-decoration: none;
+        transition: color $transition;
+
+        &:hover {
+          color: $color-accent;
+        }
+      }
+    }
+  }
+</style>

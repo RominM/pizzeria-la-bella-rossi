@@ -1,0 +1,226 @@
+---
+import { site } from '../config/site'
+
+const cities = site.areaServed.filter(a => a.type === 'City')
+---
+
+<section class="contact" id="contact">
+  <div class="container">
+    <div class="contact__grid">
+      <div class="contact__info">
+        <span class="section-label">Contact & Infos</span>
+        <h2 class="section-title">Venez nous voir</h2>
+
+        <div class="contact__cards">
+          <div class="contact__card">
+            <h3 class="contact__card-title">Adresse</h3>
+            <p>Béziers, {site.address.postalCode}</p>
+            <a
+              href="https://maps.google.com/?q=La+Bella+Rossi+Beziers"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="contact__map-link"
+            >Voir sur Google Maps &rarr;</a>
+          </div>
+
+          <div class="contact__card">
+            <h3 class="contact__card-title">Téléphone</h3>
+            <a href="tel:+33467000000" class="contact__phone">04 67 00 00 00</a>
+          </div>
+
+          <div class="contact__card contact__card--hours">
+            <h3 class="contact__card-title">Horaires</h3>
+            <table class="contact__hours">
+              <tbody>
+                <tr>
+                  <td>Lundi</td>
+                  <td class="contact__closed">Fermé</td>
+                </tr>
+                <tr>
+                  <td>Mar &ndash; Dim</td>
+                  <td>11h30–14h00<br />18h30–22h30</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div class="contact__card">
+            <h3 class="contact__card-title">Livraison</h3>
+            <ul class="contact__zones">
+              {cities.map(city => (
+                <li>{city.name}</li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+
+      <div class="contact__form-wrap">
+        <h3 class="contact__form-title">Envoyez-nous un message</h3>
+        <form class="contact__form" id="contact-form" novalidate>
+          <div class="form-group">
+            <label for="ct-name">Nom *</label>
+            <input type="text" id="ct-name" name="name" required autocomplete="name" />
+          </div>
+          <div class="form-group">
+            <label for="ct-email">Email *</label>
+            <input type="email" id="ct-email" name="email" required autocomplete="email" />
+          </div>
+          <div class="form-group">
+            <label for="ct-message">Message *</label>
+            <textarea id="ct-message" name="message" rows={5} required></textarea>
+          </div>
+          <div class="form-status" id="ct-status" aria-live="polite"></div>
+          <button type="submit" class="btn btn--primary form-submit">Envoyer</button>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement
+  const status = document.getElementById('ct-status')!
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault()
+    const btn = form.querySelector<HTMLButtonElement>('[type="submit"]')!
+    btn.disabled = true
+    btn.textContent = 'Envoi...'
+    status.className = 'form-status'
+    status.textContent = ''
+
+    try {
+      const res = await fetch('/.netlify/functions/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      })
+      if (!res.ok) throw new Error()
+      status.className = 'form-status form-status--success'
+      status.textContent = 'Message envoyé ! Nous vous répondrons rapidement.'
+      form.reset()
+    } catch {
+      status.className = 'form-status form-status--error'
+      status.textContent = "Erreur lors de l'envoi. Merci de réessayer."
+    } finally {
+      btn.disabled = false
+      btn.textContent = 'Envoyer'
+    }
+  })
+</script>
+
+<style lang="scss">
+  @use '../styles/foundations' as *;
+
+  .contact {
+    padding-block: $section-padding;
+    background: $color-bg-alt;
+
+    &__grid {
+      display: grid;
+      gap: 3rem;
+
+      @include respond-to('lg') {
+        grid-template-columns: 1fr 1fr;
+        align-items: start;
+      }
+    }
+
+    &__cards {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem;
+      margin-top: 1.5rem;
+    }
+
+    &__card {
+      @include card;
+
+      &--hours {
+        grid-column: span 2;
+      }
+    }
+
+    &__card-title {
+      font-family: $font-display;
+      font-style: italic;
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: $color-text-muted;
+      margin-bottom: 0.5rem;
+    }
+
+    &__phone {
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: $color-accent;
+      text-decoration: none;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+
+    &__map-link {
+      display: inline-block;
+      margin-top: 0.4rem;
+      font-size: 0.83rem;
+      font-weight: 700;
+      color: $color-accent;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+
+    &__hours {
+      width: 100%;
+      font-size: 0.875rem;
+      border-collapse: collapse;
+
+      td {
+        padding-block: 0.3rem;
+        vertical-align: top;
+
+        &:last-child {
+          text-align: right;
+          color: $color-text-muted;
+        }
+      }
+    }
+
+    &__closed {
+      color: $color-text-subtle !important;
+    }
+
+    &__zones {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+
+      li {
+        font-size: 0.78rem;
+        font-weight: 700;
+        padding: 0.2rem 0.65rem;
+        border-radius: $radius-pill;
+        background: $color-accent-bg;
+        color: $color-accent-dark;
+      }
+    }
+
+    &__form-wrap {
+      background: $color-bg-card;
+      border-radius: $radius-lg;
+      padding: 2rem;
+      box-shadow: $shadow-md;
+    }
+
+    &__form-title {
+      font-family: $font-display;
+      font-size: 1.5rem;
+      margin-bottom: 1.5rem;
+      color: $color-text;
+    }
+  }
+</style>
