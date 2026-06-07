@@ -1,43 +1,41 @@
-// Générées par /adapt-client depuis my-workspace/clients/[slug]/site.ts
-// Toutes les valeurs sont à définir — aucune valeur par défaut volontaire
-
 // Fonds
-$color-bg:           null;
-$color-bg-alt:       null;
-$color-bg-card:      null;
-$color-border:       null;
+$color-bg:           #FAF6F1;
+$color-bg-alt:       #F2EDE6;
+$color-bg-card:      #FFFFFF;
+$color-border:       #E8DDD6;
 
 // Accent
-$color-accent:       null;
-$color-accent-dark:  null;
-$color-accent-bg:    null;
+$color-accent:       #C0392B;
+$color-accent-dark:  #9B2D22;
+$color-accent-bg:    #FAF0EF;
 
 // Secondaire
-$color-secondary:    null;
-$color-secondary-bg: null;
+$color-secondary:    #2E7D4F;
+$color-secondary-bg: #EBF5EE;
 
 // Texte
-$color-text:         null;
-$color-text-muted:   null;
-$color-text-subtle:  null;
+$color-text:         #1A1210;
+$color-text-muted:   #6B5550;
+$color-text-subtle:  #A08070;
 
 // Ombres
-$shadow-sm: null;
-$shadow-md: null;
-$shadow-lg: null;
+$shadow-sm: 0 1px 3px rgba(26, 18, 16, 0.08);
+$shadow-md: 0 4px 16px rgba(26, 18, 16, 0.12);
+$shadow-lg: 0 12px 40px rgba(26, 18, 16, 0.16);
 
 // Typographie
-$font-sans: null;
+$font-sans:    'Lato', system-ui, sans-serif;
+$font-display: 'Playfair Display', Georgia, serif;
 
 // Spacing
-$section-padding: null;
-$container-max:   null;
+$section-padding: clamp(4rem, 8vw, 7rem);
+$container-max:   1200px;
 
 // Bordures
-$radius-sm:   null;
-$radius-md:   null;
-$radius-lg:   null;
-$radius-pill: null;
+$radius-sm:   4px;
+$radius-md:   8px;
+$radius-lg:   16px;
+$radius-pill: 9999px;
 
 // Transitions
-$transition: null;
+$transition: 200ms ease;

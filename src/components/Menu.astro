@@ -1,0 +1,218 @@
+---
+const categories = [
+  {
+    id: 'pizzas',
+    label: 'Pizzas',
+    items: [
+      { name: 'Margherita', description: 'Tomate San Marzano, fior di latte, basilic frais', price: 12 },
+      { name: 'Napolitaine', description: 'Anchois, câpres, olives noires, ail, origan', price: 14 },
+      { name: 'Prosciutto', description: 'Jambon cru affiné 18 mois, roquette, parmesan, fior di latte', price: 16 },
+      { name: 'Quattro Formaggi', description: 'Gorgonzola, pecorino, fior di latte, parmesan', price: 15 },
+      { name: 'Diavola', description: 'Tomate San Marzano, salami piquant, fior di latte, piment', price: 15 },
+      { name: 'Vegetariana', description: 'Légumes rôtis du marché, pesto, chèvre frais, herbes', price: 14 },
+    ],
+  },
+  {
+    id: 'pates',
+    label: 'Pâtes',
+    items: [
+      { name: 'Carbonara', description: 'Pâtes fraîches, guanciale, œufs fermiers, pecorino, poivre noir', price: 14 },
+      { name: 'Cacio e Pepe', description: 'Tonnarelli frais, pecorino romano, poivre de Sarawak', price: 13 },
+      { name: 'Amatriciana', description: 'Spaghetti, tomate San Marzano, guanciale, pecorino', price: 14 },
+      { name: 'Arrabbiata', description: "Pennes, tomate, ail, piment, basilic, huile d'olive", price: 12 },
+      { name: 'Lasagnes al ragù', description: 'Pâtes fraîches, bœuf mijoté 6h, béchamel maison', price: 15 },
+    ],
+  },
+  {
+    id: 'desserts',
+    label: 'Desserts',
+    items: [
+      { name: 'Tiramisu maison', description: 'Mascarpone, café espresso, biscuit savoiardo, cacao', price: 7 },
+      { name: 'Panna cotta', description: 'Vanille de Madagascar, coulis de fruits rouges de saison', price: 6 },
+      { name: 'Cannoli siciliens', description: "Ricotta fraîche, pistache, zeste d'orange confite", price: 6 },
+    ],
+  },
+  {
+    id: 'boissons',
+    label: 'Boissons',
+    items: [
+      { name: 'San Pellegrino 50cl', description: 'Eau minérale gazeuse italienne', price: 3.5 },
+      { name: 'Birra Moretti 33cl', description: 'Bière blonde italienne', price: 4 },
+      { name: 'Chianti Classico — verre', description: 'Toscane, rouge structuré, notes de cerise', price: 5 },
+      { name: 'Chianti Classico — bouteille', description: 'Toscane, rouge structuré, notes de cerise', price: 22 },
+      { name: 'Spritz Bella Rossi', description: 'Aperol, prosecco, orangette — recette maison', price: 8 },
+      { name: 'Café espresso', description: 'Blend napolitain, extraction traditionnelle', price: 2 },
+    ],
+  },
+]
+---
+
+<section class="menu" id="menu">
+  <div class="container">
+    <div class="menu__header">
+      <span class="section-label">Notre carte</span>
+      <h2 class="section-title">Des recettes de là-bas,<br />cuites ici au feu de bois</h2>
+      <p class="section-subtitle">Tout est fait maison — les pâtes, les sauces, les desserts. Rien d'industriel.</p>
+    </div>
+
+    <div class="menu__tabs" role="tablist" aria-label="Catégories de la carte">
+      {categories.map((cat, i) => (
+        <button
+          class="menu__tab"
+          role="tab"
+          aria-controls={`panel-${cat.id}`}
+          aria-selected={i === 0 ? 'true' : 'false'}
+          id={`tab-${cat.id}`}
+          data-tab={cat.id}
+        >
+          {cat.label}
+        </button>
+      ))}
+    </div>
+
+    {categories.map((cat, i) => (
+      <div
+        class="menu__panel"
+        role="tabpanel"
+        id={`panel-${cat.id}`}
+        aria-labelledby={`tab-${cat.id}`}
+        hidden={i !== 0}
+      >
+        <div class="menu__grid">
+          {cat.items.map(item => (
+            <div class="menu__item">
+              <div class="menu__item-top">
+                <h3 class="menu__item-name">{item.name}</h3>
+                <span class="menu__item-price">
+                  {Number.isInteger(item.price)
+                    ? `${item.price} €`
+                    : `${item.price.toFixed(2).replace('.', ',')} €`
+                  }
+                </span>
+              </div>
+              <p class="menu__item-desc">{item.description}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    ))}
+
+    <p class="menu__note">
+      Toutes nos pizzas sont cuites au four à bois napolitain.
+      Allergènes disponibles sur demande. Prix TTC service compris.
+    </p>
+  </div>
+</section>
+
+<script>
+  const tabs = document.querySelectorAll<HTMLButtonElement>('.menu__tab')
+  const panels = document.querySelectorAll<HTMLElement>('.menu__panel')
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.setAttribute('aria-selected', 'false'))
+      panels.forEach(p => { p.hidden = true })
+      tab.setAttribute('aria-selected', 'true')
+      const panel = document.getElementById(`panel-${tab.dataset.tab}`)
+      if (panel) panel.hidden = false
+    })
+  })
+</script>
+
+<style lang="scss">
+  @use '../styles/foundations' as *;
+
+  .menu {
+    padding-block: $section-padding;
+    background: $color-bg;
+
+    &__header {
+      text-align: center;
+      margin-bottom: 3rem;
+
+      .section-subtitle {
+        margin-inline: auto;
+        margin-top: 0.75rem;
+      }
+    }
+
+    &__tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+
+    &__tab {
+      padding: 0.55rem 1.5rem;
+      border-radius: $radius-pill;
+      border: 2px solid $color-border;
+      background: transparent;
+      color: $color-text-muted;
+      font-family: $font-sans;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all $transition;
+
+      &[aria-selected='true'] {
+        background: $color-accent;
+        border-color: $color-accent;
+        color: #fff;
+      }
+
+      &:hover:not([aria-selected='true']) {
+        border-color: $color-accent;
+        color: $color-accent;
+      }
+    }
+
+    &__grid {
+      display: grid;
+      gap: 1rem;
+
+      @include respond-to('md') {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    &__item {
+      @include card;
+    }
+
+    &__item-top {
+      @include flex-between;
+      gap: 1rem;
+      margin-bottom: 0.35rem;
+    }
+
+    &__item-name {
+      font-family: $font-display;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: $color-text;
+    }
+
+    &__item-price {
+      font-size: 1rem;
+      font-weight: 700;
+      color: $color-accent;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    &__item-desc {
+      font-size: 0.875rem;
+      color: $color-text-muted;
+      line-height: 1.55;
+    }
+
+    &__note {
+      margin-top: 2.5rem;
+      text-align: center;
+      font-size: 0.82rem;
+      color: $color-text-subtle;
+    }
+  }
+</style>

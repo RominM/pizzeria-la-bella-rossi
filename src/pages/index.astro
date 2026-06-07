@@ -1,9 +1,22 @@
 ---
 import Layout from '../layouts/Layout.astro'
+import Navbar from '../components/Navbar.astro'
+import Hero from '../components/Hero.astro'
+import Menu from '../components/Menu.astro'
+import Gallery from '../components/Gallery.astro'
+import Reservation from '../components/Reservation.astro'
+import Contact from '../components/Contact.astro'
+import Footer from '../components/Footer.astro'
 ---
 
 <Layout>
+  <Navbar />
   <main>
-    <!-- Contenu généré par adapt-client -->
+    <Hero />
+    <Menu />
+    <Gallery />
+    <Reservation />
+    <Contact />
   </main>
+  <Footer />
 </Layout>

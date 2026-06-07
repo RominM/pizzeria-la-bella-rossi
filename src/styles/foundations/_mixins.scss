@@ -26,7 +26,7 @@
   box-shadow: $shadow-sm;
   padding: 1.25rem;
 
-  @media (min-width: 768px) { padding: 2rem; }
+  @media (min-width: 768px) { padding: 1.5rem; }
 }
 
 @mixin respond-to($bp) {

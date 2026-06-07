@@ -1,0 +1,136 @@
+---
+---
+
+<section class="hero" id="hero">
+  <div class="hero__bg">
+    <img
+      src="https://picsum.photos/seed/bella-forno-hero/1920/1080"
+      alt="Four à bois La Bella Rossi — pizzeria napolitaine à Béziers"
+      class="hero__img"
+      width="1920"
+      height="1080"
+      fetchpriority="high"
+    />
+    <div class="hero__overlay"></div>
+  </div>
+
+  <div class="container hero__content">
+    <span class="hero__eyebrow">Pizzeria napolitaine · Béziers</span>
+    <h1 class="hero__title">La vraie pizza<br /><em>au feu de bois</em></h1>
+    <p class="hero__subtitle">
+      Pizzas napolitaines et pâtes fraîches maison.<br />
+      Sur place, en terrasse ou en livraison à Béziers.
+    </p>
+    <div class="hero__actions">
+      <a href="#menu" class="btn btn--primary">Voir la carte</a>
+      <a href="#reservation" class="btn btn--outline">Réserver une table</a>
+    </div>
+  </div>
+
+  <a href="#menu" class="hero__scroll" aria-label="Défiler vers la carte">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+      <polyline points="6 9 12 15 18 9" />
+    </svg>
+  </a>
+</section>
+
+<style lang="scss">
+  @use '../styles/foundations' as *;
+
+  .hero {
+    position: relative;
+    height: 100dvh;
+    min-height: 620px;
+    display: flex;
+    align-items: center;
+    color: #fff;
+    overflow: hidden;
+
+    &__bg {
+      position: absolute;
+      inset: 0;
+    }
+
+    &__img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    &__overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        160deg,
+        rgba(26, 18, 16, 0.55) 0%,
+        rgba(26, 18, 16, 0.35) 50%,
+        rgba(26, 18, 16, 0.65) 100%
+      );
+    }
+
+    &__content {
+      position: relative;
+      z-index: 1;
+      padding-block-start: 5rem;
+    }
+
+    &__eyebrow {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.75);
+      margin-bottom: 1.25rem;
+    }
+
+    &__title {
+      font-family: $font-display;
+      font-size: clamp(3rem, 7vw, 5.5rem);
+      line-height: 1.08;
+      color: #fff;
+      margin-bottom: 1.5rem;
+
+      em {
+        font-style: italic;
+        color: #F5C0BA;
+      }
+    }
+
+    &__subtitle {
+      font-size: clamp(1rem, 2vw, 1.2rem);
+      color: rgba(255, 255, 255, 0.82);
+      line-height: 1.7;
+      margin-bottom: 2.5rem;
+      max-width: 42ch;
+    }
+
+    &__actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    &__scroll {
+      position: absolute;
+      bottom: 2rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 1;
+      color: rgba(255, 255, 255, 0.6);
+      animation: hero-bounce 2.2s ease-in-out infinite;
+      text-decoration: none;
+      transition: color $transition;
+
+      &:hover {
+        color: rgba(255, 255, 255, 0.9);
+      }
+    }
+  }
+
+  @keyframes hero-bounce {
+    0%, 100% { transform: translateX(-50%) translateY(0); }
+    50%       { transform: translateX(-50%) translateY(8px); }
+  }
+</style>

@@ -1,0 +1,185 @@
+---
+---
+
+<section class="reservation" id="reservation">
+  <div class="container">
+    <div class="reservation__inner">
+      <div class="reservation__info">
+        <span class="section-label">Réservation</span>
+        <h2 class="section-title">Réservez<br />votre table</h2>
+        <p class="reservation__text">
+          Idéal pour les repas en famille, sorties entre amis ou occasions spéciales.
+          La terrasse peut être privatisée pour les groupes.
+        </p>
+
+        <div class="reservation__detail">
+          <span class="reservation__detail-label">Téléphone</span>
+          <a href="tel:+33467000000" class="reservation__phone">04 67 00 00 00</a>
+        </div>
+
+        <div class="reservation__detail">
+          <span class="reservation__detail-label">Horaires</span>
+          <span>Mar–Dim : 11h30–14h00 · 18h30–22h30</span>
+        </div>
+
+        <div class="reservation__detail">
+          <span class="reservation__detail-label">Fermé le</span>
+          <span>Lundi</span>
+        </div>
+      </div>
+
+      <form class="reservation__form" id="reservation-form" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="res-name">Nom *</label>
+            <input type="text" id="res-name" name="name" required autocomplete="name" />
+          </div>
+          <div class="form-group">
+            <label for="res-phone">Téléphone *</label>
+            <input type="tel" id="res-phone" name="phone" required autocomplete="tel" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label for="res-date">Date *</label>
+            <input type="date" id="res-date" name="date" required />
+          </div>
+          <div class="form-group">
+            <label for="res-time">Heure *</label>
+            <select id="res-time" name="time" required>
+              <option value="">Choisir...</option>
+              <optgroup label="Midi">
+                <option value="11:30">11h30</option>
+                <option value="12:00">12h00</option>
+                <option value="12:30">12h30</option>
+                <option value="13:00">13h00</option>
+                <option value="13:30">13h30</option>
+              </optgroup>
+              <optgroup label="Soir">
+                <option value="18:30">18h30</option>
+                <option value="19:00">19h00</option>
+                <option value="19:30">19h30</option>
+                <option value="20:00">20h00</option>
+                <option value="20:30">20h30</option>
+                <option value="21:00">21h00</option>
+                <option value="21:30">21h30</option>
+              </optgroup>
+            </select>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="res-guests">Nombre de personnes *</label>
+          <select id="res-guests" name="guests" required>
+            <option value="">Choisir...</option>
+            {[1,2,3,4,5,6,7,8,9,10].map(n => (
+              <option value={n}>{n} {n === 1 ? 'personne' : 'personnes'}</option>
+            ))}
+            <option value="11+">Plus de 10 (groupe)</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="res-message">Précisions (optionnel)</label>
+          <textarea
+            id="res-message"
+            name="message"
+            rows={3}
+            placeholder="Allergie, occasion spéciale, terrasse..."
+          ></textarea>
+        </div>
+
+        <div class="form-status" id="res-status" aria-live="polite"></div>
+
+        <button type="submit" class="btn btn--primary form-submit">Envoyer la réservation</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<script>
+  const form = document.getElementById('reservation-form') as HTMLFormElement
+  const status = document.getElementById('res-status')!
+
+  form.addEventListener('submit', async e => {
+    e.preventDefault()
+    const btn = form.querySelector<HTMLButtonElement>('[type="submit"]')!
+    btn.disabled = true
+    btn.textContent = 'Envoi en cours...'
+    status.className = 'form-status'
+    status.textContent = ''
+
+    try {
+      const res = await fetch('/.netlify/functions/reservation', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(Object.fromEntries(new FormData(form))),
+      })
+      if (!res.ok) throw new Error()
+      status.className = 'form-status form-status--success'
+      status.textContent = 'Demande envoyée ! Nous confirmons votre réservation sous 24h.'
+      form.reset()
+    } catch {
+      status.className = 'form-status form-status--error'
+      status.textContent = 'Une erreur est survenue. Merci de nous appeler directement.'
+    } finally {
+      btn.disabled = false
+      btn.textContent = 'Envoyer la réservation'
+    }
+  })
+</script>
+
+<style lang="scss">
+  @use '../styles/foundations' as *;
+
+  .reservation {
+    padding-block: $section-padding;
+    background: $color-bg;
+
+    &__inner {
+      display: grid;
+      gap: 3rem;
+
+      @include respond-to('lg') {
+        grid-template-columns: 1fr 1.6fr;
+        align-items: start;
+      }
+    }
+
+    &__text {
+      color: $color-text-muted;
+      margin-bottom: 2rem;
+      line-height: 1.7;
+    }
+
+    &__detail {
+      display: flex;
+      flex-direction: column;
+      gap: 0.15rem;
+      margin-bottom: 1.25rem;
+    }
+
+    &__detail-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: $color-text-subtle;
+    }
+
+    &__phone {
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: $color-accent;
+      text-decoration: none;
+    }
+
+    &__form {
+      background: $color-bg-card;
+      border-radius: $radius-lg;
+      padding: 2rem;
+      box-shadow: $shadow-md;
+    }
+  }
+</style>
